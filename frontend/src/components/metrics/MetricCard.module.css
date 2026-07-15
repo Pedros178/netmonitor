@@ -1,0 +1,26 @@
+.card {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--space-4);
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--t-mid);
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.card:hover { border-color: var(--border-2); }
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.icon { font-size: 18px; opacity: 0.7; }
+.value { font-size: 34px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+.unit { font-size: 14px; font-weight: 400; opacity: 0.6; margin-left: 2px; }
+.sub { font-size: 11px; color: var(--text-4); margin-bottom: 12px; }
+.barTrack { height: 3px; background: var(--bg-0); border-radius: 2px; overflow: hidden; }
+.barFill { height: 100%; border-radius: 2px; transition: width 0.8s ease; }
+.extra { margin-top: 10px; font-size: 11px; color: var(--text-4); }

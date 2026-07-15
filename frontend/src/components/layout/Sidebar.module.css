@@ -1,0 +1,31 @@
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg-2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.nav { flex: 1; padding: 10px 8px; display: flex; flex-direction: column; gap: 2px; }
+.item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: var(--r-sm);
+  color: var(--text-3); text-decoration: none;
+  font-size: 13px; font-weight: 500;
+  transition: all var(--t-fast);
+  border-left: 2px solid transparent;
+}
+.item:hover { color: var(--text-1); background: var(--bg-4); }
+.active { color: var(--green) !important; background: var(--green-a10) !important; border-left-color: var(--green) !important; }
+.icon { font-size: 15px; width: 18px; text-align: center; }
+.label { font-size: 13px; }
+.miniMetrics {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-1);
+}
+.mmTitle { margin-bottom: 10px; }
+.mmRow { margin-bottom: 8px; }
+.mmLabel { font-size: 11px; color: var(--text-4); }
+.mmVal { font-size: 11px; }

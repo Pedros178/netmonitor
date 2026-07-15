@@ -1,0 +1,194 @@
+/* ── Design Tokens ───────────────────────────────────────────────────────── */
+:root {
+  /* Background layers */
+  --bg-0: #080C10;
+  --bg-1: #0D1117;
+  --bg-2: #161B22;
+  --bg-3: #1C2128;
+  --bg-4: #21262D;
+  --bg-hover: #2A3040;
+
+  /* Borders */
+  --border: #30363D;
+  --border-2: #3D444D;
+  --border-3: #4B5563;
+
+  /* Brand colors */
+  --green:   #00E676;
+  --green-d: #00C853;
+  --cyan:    #18FFFF;
+  --cyan-d:  #00E5FF;
+  --blue:    #448AFF;
+  --blue-d:  #2979FF;
+  --purple:  #EA80FC;
+  --red:     #FF5252;
+  --red-d:   #FF1744;
+  --yellow:  #FFD740;
+  --orange:  #FF6D00;
+
+  /* Semantic */
+  --success: var(--green);
+  --warning: var(--yellow);
+  --danger:  var(--red);
+  --info:    var(--cyan);
+
+  /* Text */
+  --text-1: #F0F6FC;
+  --text-2: #C9D1D9;
+  --text-3: #8B949E;
+  --text-4: #6E7681;
+  --text-5: #484F58;
+
+  /* Alpha */
+  --green-a10: rgba(0,230,118,0.10);
+  --green-a20: rgba(0,230,118,0.20);
+  --cyan-a10:  rgba(24,255,255,0.10);
+  --cyan-a20:  rgba(24,255,255,0.20);
+  --red-a10:   rgba(255,82,82,0.10);
+  --red-a20:   rgba(255,82,82,0.20);
+  --yellow-a10:rgba(255,215,64,0.10);
+  --blue-a10:  rgba(68,138,255,0.10);
+  --purple-a10:rgba(234,128,252,0.10);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radius */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+
+  /* Transitions */
+  --t-fast: 100ms ease;
+  --t-mid:  200ms ease;
+  --t-slow: 400ms ease;
+
+  /* Sidebar */
+  --sidebar-w: 228px;
+  --topbar-h: 52px;
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg-0);
+  color: var(--text-2);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.5;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-3); }
+
+/* ── Typography utilities ────────────────────────────────────────────────── */
+.mono { font-family: 'JetBrains Mono', monospace; }
+.label {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1.2px; color: var(--text-4);
+}
+.text-1 { color: var(--text-1); }
+.text-2 { color: var(--text-2); }
+.text-3 { color: var(--text-3); }
+.text-4 { color: var(--text-4); }
+
+/* ── Card base ───────────────────────────────────────────────────────────── */
+.card {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: var(--space-4);
+}
+
+/* ── Badge ───────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+.badge-green  { background: var(--green-a10); color: var(--green);  border: 1px solid var(--green-a20);  }
+.badge-cyan   { background: var(--cyan-a10);  color: var(--cyan);   border: 1px solid var(--cyan-a20);   }
+.badge-red    { background: var(--red-a10);   color: var(--red);    border: 1px solid var(--red-a20);    }
+.badge-yellow { background: var(--yellow-a10);color: var(--yellow); border: 1px solid rgba(255,215,64,0.25); }
+.badge-blue   { background: var(--blue-a10);  color: var(--blue);   border: 1px solid rgba(68,138,255,0.25); }
+.badge-purple { background: var(--purple-a10);color: var(--purple); border: 1px solid rgba(234,128,252,0.25); }
+
+/* ── Pulse dot ───────────────────────────────────────────────────────────── */
+.pulse {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor;
+  animation: pulsate 1.8s infinite;
+}
+@keyframes pulsate {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+
+/* ── Section divider ─────────────────────────────────────────────────────── */
+.section-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: var(--space-4);
+}
+.section-head::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ── Skeleton loading ────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-3) 25%, var(--bg-4) 50%, var(--bg-3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--r-sm);
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Button ──────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: var(--r-sm);
+  font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+  cursor: pointer; border: none; transition: all var(--t-mid);
+  text-decoration: none; white-space: nowrap;
+}
+.btn-ghost {
+  background: transparent; color: var(--text-3);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--bg-4); color: var(--text-1); border-color: var(--border-2); }
+.btn-green  { background: var(--green-a10); color: var(--green); border: 1px solid var(--green-a20); }
+.btn-green:hover  { background: var(--green-a20); }
+.btn-red    { background: var(--red-a10); color: var(--red); border: 1px solid var(--red-a20); }
+.btn-red:hover    { background: var(--red-a20); }
+.btn-icon { padding: 7px; }
+
+/* ── Glow effects ────────────────────────────────────────────────────────── */
+.glow-green  { box-shadow: 0 0 12px rgba(0,230,118,0.25); }
+.glow-red    { box-shadow: 0 0 12px rgba(255,82,82,0.3);  }
+.glow-yellow { box-shadow: 0 0 12px rgba(255,215,64,0.25); }

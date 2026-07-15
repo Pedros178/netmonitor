@@ -1,0 +1,35 @@
+.statusBar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 10px 16px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.statusLeft { display: flex; align-items: center; gap: 12px; }
+.osInfo { font-size: 12px; color: var(--text-3); }
+.statusRight { display: flex; align-items: center; gap: 10px; }
+.updated { font-size: 11px; color: var(--text-4); }
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.chartsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.coresGrid { display: flex; flex-direction: column; gap: 6px; }
+.coreItem { display: flex; align-items: center; gap: 8px; }
+.coreLabel { font-size: 10px; color: var(--text-4); width: 18px; }
+.coreBarTrack { flex: 1; height: 6px; background: var(--bg-0); border-radius: 3px; overflow: hidden; }
+.coreBarFill { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
+.coreVal { font-size: 10px; color: var(--text-3); width: 30px; text-align: right; }
+.procTable { width: 100%; border-collapse: collapse; font-size: 12px; }
+.procTable th { padding: 4px 10px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+.procTable td { padding: 8px 10px; border-bottom: 1px solid rgba(48,54,61,0.4); }
+.procTable tr:last-child td { border-bottom: none; }
+.procTable tr:hover td { background: var(--bg-4); }

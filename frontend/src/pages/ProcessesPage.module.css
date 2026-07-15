@@ -1,0 +1,15 @@
+.toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; }
+.search {
+  flex: 1; max-width: 300px;
+  background: var(--bg-0); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 7px 12px;
+  color: var(--text-1); font-family: 'JetBrains Mono', monospace; font-size: 12px;
+  outline: none;
+}
+.search:focus { border-color: var(--green); }
+.sortBtns { display: flex; gap: 8px; }
+.table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.table th { padding: 4px 12px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+.table td { padding: 8px 12px; border-bottom: 1px solid rgba(48,54,61,0.4); }
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: var(--bg-4); }
